@@ -174,14 +174,14 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "komori_B",
+      "id": "k_704_1_B",
       "person": "B",
-      "place": "komori704",
+      "place": "k704",
       "start": 0,
-      "duration": 1,
+      "duration": 2,
       "kind": "session",
-      "stage": "komori",
-      "title": "704（小森）",
+      "stage": "k_704_1",
+      "title": "704（駒田）",
       "note": ""
     },
     {
@@ -196,14 +196,14 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "k_704_1_D",
+      "id": "komori_D",
       "person": "D",
-      "place": "k704",
+      "place": "komori704",
       "start": 1,
       "duration": 1,
       "kind": "session",
-      "stage": "k_704_1",
-      "title": "704（駒田）",
+      "stage": "komori",
+      "title": "704（小森）",
       "note": ""
     },
     {
@@ -251,14 +251,14 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "k_704_1_C",
-      "person": "C",
+      "id": "k_setup",
+      "person": null,
       "place": "k704",
       "start": 2,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_1",
-      "title": "704（駒田）",
+      "duration": 2,
+      "kind": "setup",
+      "stage": "k_setup",
+      "title": "セットアップ",
       "note": ""
     },
     {
@@ -295,17 +295,6 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "k_setup",
-      "person": null,
-      "place": "k704",
-      "start": 3,
-      "duration": 2,
-      "kind": "setup",
-      "stage": "k_setup",
-      "title": "セットアップ",
-      "note": ""
-    },
-    {
       "id": "komori_E",
       "person": "E",
       "place": "komori704",
@@ -336,6 +325,17 @@ window.INITIAL_SCHEDULE = {
       "kind": "hall",
       "stage": "hall",
       "title": "廊下（宮下）",
+      "note": ""
+    },
+    {
+      "id": "k_704_2_B",
+      "person": "B",
+      "place": "k704",
+      "start": 4,
+      "duration": 2,
+      "kind": "session",
+      "stage": "k_704_2",
+      "title": "704（駒田）",
       "note": ""
     },
     {
@@ -372,17 +372,6 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "k_704_2_D",
-      "person": "D",
-      "place": "k704",
-      "start": 5,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_2",
-      "title": "704（駒田）",
-      "note": ""
-    },
-    {
       "id": "s_704_2_E",
       "person": "E",
       "place": "s704",
@@ -402,17 +391,6 @@ window.INITIAL_SCHEDULE = {
       "kind": "hall",
       "stage": "hall",
       "title": "廊下（宮下）",
-      "note": ""
-    },
-    {
-      "id": "k_704_2_C",
-      "person": "C",
-      "place": "k704",
-      "start": 6,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_2",
-      "title": "704（駒田）",
       "note": ""
     }
   ]
@@ -438,7 +416,7 @@ window.SCHEDULE_CONFIG = {
     hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
   });
   const LOCAL_KEY = 'experiment-board:local:v2';
-  const DRAFT_KEY = 'experiment-board:unsaved:v9';
+  const DRAFT_KEY = 'experiment-board:unsaved:v10';
   const INITIAL = window.INITIAL_SCHEDULE?.tasks || [];
   const CONFIG = window.SCHEDULE_CONFIG || {};
   const CLOUD = true;
@@ -499,7 +477,7 @@ window.SCHEDULE_CONFIG = {
     for(const id of mustExist){if(events.filter(t=>t.id===id).length!==1)add('必須の予定が欠けています');}
     if(new Set(events.map(t=>t.id)).size!==events.length)add('予定IDが重複しています');
     for(const t of events){
-      const need={session:1,hall:2,abd:2,break:4,setup:2}[t.kind];
+      const need=t.stage==='k_704_1'||t.stage==='k_704_2'?2:{session:1,hall:2,abd:2,break:4,setup:2}[t.kind];
       if(need!=null && t.duration !== need) add(`${t.title}：所要時間が異なります`);
       if(!Number.isInteger(t.start)||t.start<0||t.start+t.duration>MAX_SLOTS)add(`${t.title}：時間が範囲外です`);
       if(t.kind!=='setup' && !PERSONS.includes(t.person))add(`${t.title}：人物を指定してください`);
@@ -518,14 +496,16 @@ window.SCHEDULE_CONFIG = {
       const subset=events.filter(t=>t.place===place).sort((a,b)=>a.start-b.start);
       for(let i=1;i<subset.length;i++)if(subset[i-1].start+subset[i-1].duration>subset[i].start)add(`${PLACE_NAMES[place]}：${time(subset[i].start)}に予定が重複しています`);
     }
-    const pairedStages=['s_704_1','s_704_2','n_dark1','n_dark2','k_704_1','k_704_2','abd'];
+    const pairedStages=['s_704_1','s_704_2','n_dark1','n_dark2','abd'];
+    const kFirst=byStage('k_704_1'),kSecond=byStage('k_704_2');
+    if(kFirst.length!==1||kSecond.length!==1||!PERSONS.includes(kFirst[0]?.person)||kFirst[0]?.person!==kSecond[0]?.person)add('704（駒田）：同じ1名で30分ずつ2回実施してください');
     const komoriPeople=byStage('komori').map(x=>x.person);
     if(komoriPeople.length!==4||new Set(komoriPeople).size!==4||komoriPeople.some(p=>!PERSONS.includes(p)))add('704（小森）：4名が必要です');
     for(const stage of pairedStages){
       const people=byStage(stage).map(x=>x.person);
       if(people.length!==2||new Set(people).size!==2||people.some(p=>!PERSONS.includes(p)))add(stageName(stage)+'：2名が必要です');
     }
-    for(const [a,b] of [['s_704_1','s_704_2'],['n_dark1','n_dark2'],['k_704_1','k_704_2']]){
+    for(const [a,b] of [['s_704_1','s_704_2'],['n_dark1','n_dark2']]){
       const pair=id=>byStage(id).map(x=>x.person).sort().join(',');
       if(pair(a)!==pair(b))add(stageName(a)+'：前半・後半は同じ2名にしてください');
     }
