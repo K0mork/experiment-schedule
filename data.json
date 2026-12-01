@@ -145,25 +145,25 @@
       "note": ""
     },
     {
-      "id": "s_704_2_D",
-      "person": "D",
+      "id": "s_setup",
+      "person": null,
       "place": "s704",
       "start": 2,
-      "duration": 1,
-      "kind": "session",
-      "stage": "s_704_2",
-      "title": "704（杉山）",
+      "duration": 2,
+      "kind": "setup",
+      "stage": "s_setup",
+      "title": "セットアップ",
       "note": ""
     },
     {
-      "id": "s_704_2_E",
+      "id": "komori_E",
       "person": "E",
-      "place": "s704",
+      "place": "komori704",
       "start": 3,
       "duration": 1,
       "kind": "session",
-      "stage": "s_704_2",
-      "title": "704（杉山）",
+      "stage": "komori",
+      "title": "704（小森）",
       "note": ""
     },
     {
@@ -200,6 +200,17 @@
       "note": ""
     },
     {
+      "id": "s_704_2_D",
+      "person": "D",
+      "place": "s704",
+      "start": 4,
+      "duration": 1,
+      "kind": "session",
+      "stage": "s_704_2",
+      "title": "704（杉山）",
+      "note": ""
+    },
+    {
       "id": "n_dark2_C",
       "person": "C",
       "place": "dark",
@@ -219,6 +230,17 @@
       "kind": "session",
       "stage": "k_704_2",
       "title": "704（駒田）",
+      "note": ""
+    },
+    {
+      "id": "s_704_2_E",
+      "person": "E",
+      "place": "s704",
+      "start": 5,
+      "duration": 1,
+      "kind": "session",
+      "stage": "s_704_2",
+      "title": "704（杉山）",
       "note": ""
     },
     {
@@ -242,7 +264,18 @@
       "stage": "hall",
       "title": "廊下（宮下）",
       "note": ""
+    },
+    {
+      "id": "komori_C",
+      "person": "C",
+      "place": "komori704",
+      "start": 6,
+      "duration": 1,
+      "kind": "session",
+      "stage": "komori",
+      "title": "704（小森）",
+      "note": ""
     }
   ],
-  "updatedAt": "2026-12-01T01:04:16.489Z"
+  "updatedAt": "2026-12-01T01:08:10.265Z"
 }
