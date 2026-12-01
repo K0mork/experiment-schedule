@@ -14,6 +14,7 @@
   --b:#177f77;--b-bg:#e6f7f3;--b-bd:#bce6dc;
   --c:#a57026;--c-bg:#fff4e0;--c-bd:#efdcba;
   --d:#bf4e70;--d-bg:#fff0f4;--d-bd:#f0c8d4;
+  --e:#397fae;--e-bg:#eaf5fd;--e-bd:#c4deef;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -37,7 +38,7 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
 .segmented button{background:transparent;border:0;border-radius:7px;padding:9px 17px;font-size:12px;font-weight:800;color:#78869a;min-width:86px}
 .segmented button[aria-selected=true]{background:#fff;color:#253a59;box-shadow:0 2px 5px #1f37521c}
 .filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.filter{font-size:12px;font-weight:800;border:1px solid transparent;background:#f5f7fb;border-radius:8px;padding:9px 11px;color:#7d899b;min-width:35px}.filter.active{background:#e8eef7;color:#334b6b;border-color:#cbd6e7}
-.filter.person-a{color:var(--a)}.filter.person-b{color:var(--b)}.filter.person-c{color:var(--c)}.filter.person-d{color:var(--d)}
+.filter.person-a{color:var(--a)}.filter.person-b{color:var(--b)}.filter.person-c{color:var(--c)}.filter.person-d{color:var(--d)}.filter.person-e{color:var(--e)}
 .icon-btn{border:1px solid #dce4ed;background:#fff;color:#536b8b;border-radius:9px;height:38px;min-width:38px;font-size:23px;line-height:1}
 .icon-btn:not(:disabled):hover{background:#f2f6fb}
 .info-bar{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 17px;border-left:1px solid var(--hair);border-right:1px solid var(--hair);font-size:11px;color:#8895a7;font-weight:650;min-height:47px}
@@ -51,13 +52,13 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
 .lane{position:relative;flex:1;min-width:0;border-left:1px solid var(--hair)}
 .places .lane{min-width:170px}.lane-head{height:var(--head);position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #dbe4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 7px}
 .lane-head strong{font-size:13px;white-space:nowrap;font-weight:800;letter-spacing:-.025em}.lane-head small{font-size:10px;color:#9ca9b9;font-weight:650}
-.lane-head.person-a strong{color:var(--a)}.lane-head.person-b strong{color:var(--b)}.lane-head.person-c strong{color:var(--c)}.lane-head.person-d strong{color:var(--d)}
+.lane-head.person-a strong{color:var(--a)}.lane-head.person-b strong{color:var(--b)}.lane-head.person-c strong{color:var(--c)}.lane-head.person-d strong{color:var(--d)}.lane-head.person-e strong{color:var(--e)}
 .lane-body{position:relative;min-width:0;min-height:0;background-image:linear-gradient(to bottom,transparent calc(var(--row) - 1px),#e8edf3 calc(var(--row) - 1px)),linear-gradient(to bottom,transparent calc(4 * var(--row) - 1px),#cbd6e4 calc(4 * var(--row) - 1px));background-size:100% var(--row),100% calc(4 * var(--row));background-repeat:repeat-y}
 .lane-body.drag-over{background-color:#eaf1fd}
 .event{position:absolute;left:5px;right:5px;border-radius:7px;padding:0 8px;background:var(--evt-bg);border:1px solid var(--evt-bd);border-left:3px solid var(--evt);color:var(--evt);display:flex;align-items:center;gap:6px;overflow:hidden;font-size:11px;font-weight:770;white-space:nowrap;z-index:2;text-align:left;cursor:grab;transition:box-shadow .12s ease,filter .12s ease}
 .event:hover,.event:focus-visible{z-index:8;box-shadow:0 3px 12px #20324d2c;outline:0}
 .event[draggable=true]:active{cursor:grabbing}.event.dimmed{opacity:.2;filter:grayscale(.55)}.event.muted{cursor:default}
-.event.a{--evt:var(--a);--evt-bg:var(--a-bg);--evt-bd:var(--a-bd)}.event.b{--evt:var(--b);--evt-bg:var(--b-bg);--evt-bd:var(--b-bd)}.event.c{--evt:var(--c);--evt-bg:var(--c-bg);--evt-bd:var(--c-bd)}.event.d{--evt:var(--d);--evt-bg:var(--d-bg);--evt-bd:var(--d-bd)}
+.event.a{--evt:var(--a);--evt-bg:var(--a-bg);--evt-bd:var(--a-bd)}.event.b{--evt:var(--b);--evt-bg:var(--b-bg);--evt-bd:var(--b-bd)}.event.c{--evt:var(--c);--evt-bg:var(--c-bg);--evt-bd:var(--c-bd)}.event.d{--evt:var(--d);--evt-bg:var(--d-bg);--evt-bd:var(--d-bd)}.event.e{--evt:var(--e);--evt-bg:var(--e-bg);--evt-bd:var(--e-bd)}
 .event.setup{--evt:#74869e;--evt-bg:#eaf0f7;--evt-bd:#ccdae9;background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#a6b5c51a 6px,#a6b5c51a 13px)}
 .event.break{--evt:#8b96a5;--evt-bg:#f2f4f7;--evt-bd:#dce3eb;border-style:dashed;border-left-style:solid}
 .event.custom{--evt:#5e799c;--evt-bg:#edf3fb;--evt-bd:#cfdcef}
@@ -108,6 +109,7 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
           <button type="button" class="filter person-b" data-filter="B">B</button>
           <button type="button" class="filter person-c" data-filter="C">C</button>
           <button type="button" class="filter person-d" data-filter="D">D</button>
+          <button type="button" class="filter person-e" data-filter="E">E</button>
         </div>
       </div>
     </section>
@@ -147,17 +149,17 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 window.INITIAL_SCHEDULE = {
-  "startHour": 12.75,
+  "startHour": 14.75,
   "tasks": [
     {
-      "id": "s_dark_C",
-      "person": "C",
+      "id": "n_dark1_E",
+      "person": "E",
       "place": "dark",
-      "start": 1,
+      "start": 0,
       "duration": 1,
       "kind": "session",
-      "stage": "s_dark",
-      "title": "暗室（杉山）",
+      "stage": "n_dark1",
+      "title": "暗室（西岡）",
       "note": ""
     },
     {
@@ -169,72 +171,6 @@ window.INITIAL_SCHEDULE = {
       "kind": "hall",
       "stage": "hall",
       "title": "廊下（宮下）",
-      "note": ""
-    },
-    {
-      "id": "k_704_1_B",
-      "person": "B",
-      "place": "k704",
-      "start": 1,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_1",
-      "title": "704（駒田）",
-      "note": ""
-    },
-    {
-      "id": "k_704_1_D",
-      "person": "D",
-      "place": "k704",
-      "start": 3,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_1",
-      "title": "704（駒田）",
-      "note": ""
-    },
-    {
-      "id": "abd_D",
-      "person": "D",
-      "place": "abd",
-      "start": 1,
-      "duration": 2,
-      "kind": "abd",
-      "stage": null,
-      "title": "アブドゥル",
-      "note": ""
-    },
-    {
-      "id": "hall_1",
-      "person": "B",
-      "place": "hall",
-      "start": 3,
-      "duration": 2,
-      "kind": "hall",
-      "stage": "hall",
-      "title": "廊下（宮下）",
-      "note": ""
-    },
-    {
-      "id": "k_704_1_A",
-      "person": "A",
-      "place": "k704",
-      "start": 2,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_1",
-      "title": "704（駒田）",
-      "note": ""
-    },
-    {
-      "id": "s_dark_A",
-      "person": "A",
-      "place": "dark",
-      "start": 3,
-      "duration": 1,
-      "kind": "session",
-      "stage": "s_dark",
-      "title": "暗室（杉山）",
       "note": ""
     },
     {
@@ -260,21 +196,76 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "s_dark_B",
-      "person": "B",
-      "place": "dark",
-      "start": 2,
+      "id": "s_704_1_D",
+      "person": "D",
+      "place": "s704",
+      "start": 0,
       "duration": 1,
       "kind": "session",
-      "stage": "s_dark",
-      "title": "暗室（杉山）",
+      "stage": "s_704_1",
+      "title": "704（杉山）",
       "note": ""
     },
     {
-      "id": "hall_2",
-      "person": "A",
+      "id": "n_dark1_C",
+      "person": "C",
+      "place": "dark",
+      "start": 1,
+      "duration": 1,
+      "kind": "session",
+      "stage": "n_dark1",
+      "title": "暗室（西岡）",
+      "note": ""
+    },
+    {
+      "id": "k_704_1_D",
+      "person": "D",
+      "place": "k704",
+      "start": 1,
+      "duration": 1,
+      "kind": "session",
+      "stage": "k_704_1",
+      "title": "704（駒田）",
+      "note": ""
+    },
+    {
+      "id": "s_704_1_E",
+      "person": "E",
+      "place": "s704",
+      "start": 1,
+      "duration": 1,
+      "kind": "session",
+      "stage": "s_704_1",
+      "title": "704（杉山）",
+      "note": ""
+    },
+    {
+      "id": "abd_C",
+      "person": "C",
+      "place": "abd",
+      "start": 2,
+      "duration": 2,
+      "kind": "abd",
+      "stage": "abd",
+      "title": "アブドゥル",
+      "note": ""
+    },
+    {
+      "id": "n_setup",
+      "person": null,
+      "place": "dark",
+      "start": 2,
+      "duration": 2,
+      "kind": "setup",
+      "stage": "n_setup",
+      "title": "セットアップ",
+      "note": ""
+    },
+    {
+      "id": "hall_1",
+      "person": "B",
       "place": "hall",
-      "start": 7,
+      "start": 2,
       "duration": 2,
       "kind": "hall",
       "stage": "hall",
@@ -285,7 +276,7 @@ window.INITIAL_SCHEDULE = {
       "id": "k_setup",
       "person": null,
       "place": "k704",
-      "start": 4,
+      "start": 2,
       "duration": 2,
       "kind": "setup",
       "stage": "k_setup",
@@ -293,76 +284,54 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "abd_C",
-      "person": "C",
-      "place": "abd",
-      "start": 3,
-      "duration": 2,
-      "kind": "abd",
-      "stage": null,
-      "title": "アブドゥル",
-      "note": ""
-    },
-    {
-      "id": "s_dark_D",
-      "person": "D",
-      "place": "dark",
-      "start": 0,
+      "id": "komori_A",
+      "person": "A",
+      "place": "komori704",
+      "start": 2,
       "duration": 1,
       "kind": "session",
-      "stage": "s_dark",
-      "title": "暗室（杉山）",
+      "stage": "komori",
+      "title": "704（小森）",
       "note": ""
     },
     {
-      "id": "s_dark_setup",
-      "person": null,
+      "id": "s_704_2_D",
+      "person": "D",
+      "place": "s704",
+      "start": 2,
+      "duration": 1,
+      "kind": "session",
+      "stage": "s_704_2",
+      "title": "704（杉山）",
+      "note": ""
+    },
+    {
+      "id": "s_704_2_E",
+      "person": "E",
+      "place": "s704",
+      "start": 3,
+      "duration": 1,
+      "kind": "session",
+      "stage": "s_704_2",
+      "title": "704（杉山）",
+      "note": ""
+    },
+    {
+      "id": "n_dark2_E",
+      "person": "E",
       "place": "dark",
       "start": 4,
-      "duration": 2,
-      "kind": "setup",
-      "stage": "s_dark_setup",
-      "title": "セットアップ",
-      "note": ""
-    },
-    {
-      "id": "k_704_2_D",
-      "person": "D",
-      "place": "k704",
-      "start": 7,
       "duration": 1,
       "kind": "session",
-      "stage": "k_704_2",
-      "title": "704（駒田）",
-      "note": ""
-    },
-    {
-      "id": "n_dark1_D",
-      "person": "D",
-      "place": "dark",
-      "start": 6,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark1",
+      "stage": "n_dark2",
       "title": "暗室（西岡）",
       "note": ""
     },
     {
-      "id": "n_dark1_C",
-      "person": "C",
-      "place": "dark",
-      "start": 7,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark1",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
-      "id": "hall_3",
-      "person": "B",
+      "id": "hall_2",
+      "person": "A",
       "place": "hall",
-      "start": 10,
+      "start": 4,
       "duration": 2,
       "kind": "hall",
       "stage": "hall",
@@ -370,153 +339,21 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "n_dark1_A",
-      "person": "A",
-      "place": "dark",
-      "start": 9,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark1",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
       "id": "k_704_2_C",
       "person": "C",
       "place": "k704",
-      "start": 8,
+      "start": 4,
       "duration": 1,
       "kind": "session",
       "stage": "k_704_2",
       "title": "704（駒田）",
-      "note": ""
-    },
-    {
-      "id": "s_704_D",
-      "person": "D",
-      "place": "s704",
-      "start": 8,
-      "duration": 1,
-      "kind": "session",
-      "stage": "s_704",
-      "title": "704（杉山）",
-      "note": ""
-    },
-    {
-      "id": "n_dark1_B",
-      "person": "B",
-      "place": "dark",
-      "start": 8,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark1",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
-      "id": "n_setup",
-      "person": null,
-      "place": "dark",
-      "start": 10,
-      "duration": 2,
-      "kind": "setup",
-      "stage": "n_setup",
-      "title": "セットアップ",
-      "note": ""
-    },
-    {
-      "id": "k_704_2_B",
-      "person": "B",
-      "place": "k704",
-      "start": 9,
-      "duration": 1,
-      "kind": "session",
-      "stage": "k_704_2",
-      "title": "704（駒田）",
-      "note": ""
-    },
-    {
-      "id": "abd_A",
-      "person": "A",
-      "place": "abd",
-      "start": 11,
-      "duration": 2,
-      "kind": "abd",
-      "stage": null,
-      "title": "アブドゥル",
-      "note": ""
-    },
-    {
-      "id": "s_704_B",
-      "person": "B",
-      "place": "s704",
-      "start": 7,
-      "duration": 1,
-      "kind": "session",
-      "stage": "s_704",
-      "title": "704（杉山）",
-      "note": ""
-    },
-    {
-      "id": "n_dark2_D",
-      "person": "D",
-      "place": "dark",
-      "start": 15,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark2",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
-      "id": "n_dark2_B",
-      "person": "B",
-      "place": "dark",
-      "start": 12,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark2",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
-      "id": "s_704_C",
-      "person": "C",
-      "place": "s704",
-      "start": 6,
-      "duration": 1,
-      "kind": "session",
-      "stage": "s_704",
-      "title": "704（杉山）",
-      "note": ""
-    },
-    {
-      "id": "abd_B",
-      "person": "B",
-      "place": "abd",
-      "start": 5,
-      "duration": 2,
-      "kind": "abd",
-      "stage": null,
-      "title": "アブドゥル",
-      "note": ""
-    },
-    {
-      "id": "n_dark2_A",
-      "person": "A",
-      "place": "dark",
-      "start": 14,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark2",
-      "title": "暗室（西岡）",
       "note": ""
     },
     {
       "id": "n_dark2_C",
       "person": "C",
       "place": "dark",
-      "start": 13,
+      "start": 5,
       "duration": 1,
       "kind": "session",
       "stage": "n_dark2",
@@ -524,43 +361,10 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "komori_A",
-      "person": "A",
-      "place": "komori704",
-      "start": 5,
-      "duration": 1,
-      "kind": "session",
-      "stage": "komori",
-      "title": "704（小森）",
-      "note": ""
-    },
-    {
-      "id": "komori_D",
+      "id": "k_704_2_D",
       "person": "D",
-      "place": "komori704",
-      "start": 4,
-      "duration": 1,
-      "kind": "session",
-      "stage": "komori",
-      "title": "704（小森）",
-      "note": ""
-    },
-    {
-      "id": "s_704_A",
-      "person": "A",
-      "place": "s704",
-      "start": 10,
-      "duration": 1,
-      "kind": "session",
-      "stage": "s_704",
-      "title": "704（杉山）",
-      "note": ""
-    },
-    {
-      "id": "k_704_2_A",
-      "person": "A",
       "place": "k704",
-      "start": 6,
+      "start": 5,
       "duration": 1,
       "kind": "session",
       "stage": "k_704_2",
@@ -568,14 +372,25 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "komori_C",
-      "person": "C",
-      "place": "komori704",
-      "start": 2,
-      "duration": 1,
-      "kind": "session",
-      "stage": "komori",
-      "title": "704（小森）",
+      "id": "abd_D",
+      "person": "D",
+      "place": "abd",
+      "start": 6,
+      "duration": 2,
+      "kind": "abd",
+      "stage": "abd",
+      "title": "アブドゥル",
+      "note": ""
+    },
+    {
+      "id": "hall_3",
+      "person": "B",
+      "place": "hall",
+      "start": 6,
+      "duration": 2,
+      "kind": "hall",
+      "stage": "hall",
+      "title": "廊下（宮下）",
       "note": ""
     }
   ]
@@ -592,16 +407,16 @@ window.SCHEDULE_CONFIG = {
 <script>
 (() => {
   'use strict';
-  const HOUR0 = 12.75;
+  const HOUR0 = 14.75;
   const ROW = 38;
-  const MAX_SLOTS = 32;
+  const MAX_SLOTS = 8;
   const LIVE_DATE = '2026-12-12';
   const TOKYO_FORMATTER = new Intl.DateTimeFormat('en-US',{
     timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',
     hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
   });
   const LOCAL_KEY = 'experiment-board:local:v2';
-  const DRAFT_KEY = 'experiment-board:unsaved:v5';
+  const DRAFT_KEY = 'experiment-board:unsaved:v6';
   const INITIAL = window.INITIAL_SCHEDULE?.tasks || [];
   const CONFIG = window.SCHEDULE_CONFIG || {};
   const CLOUD = true;
@@ -609,22 +424,17 @@ window.SCHEDULE_CONFIG = {
   const GH_PATH = 'data.json';
   const TOKEN_KEY = 'experiment-board:github-token';
   const DATA_URL = './data.json';
-  const PERSONS = ['A', 'B', 'C', 'D'];
+  const PERSONS = ['A', 'B', 'C', 'D', 'E'];
   const PLACES = [
-    {id:'dark', name:'暗室'},
+    {id:'dark', name:'暗室（西岡）'},
     {id:'k704', name:'704（駒田）'},
     {id:'s704', name:'704（杉山）'},
     {id:'komori704', name:'704（小森）'},
     {id:'hall', name:'廊下（宮下）'},
     {id:'abd', name:'アブドゥル'}
   ];
-  const DISPLAY_PLACES = [
-    {id:'dark-sugiyama', name:'暗室（杉山）'},
-    {id:'dark-nishioka', name:'暗室（西岡）'},
-    ...PLACES.filter(p=>p.id!=='dark')
-  ];
-  const displayPlaceId = t => t.place!=='dark' ? t.place
-    : (t.stage==='s_dark'||t.stage==='s_dark_setup'||String(t.title||'').includes('杉山') ? 'dark-sugiyama' : 'dark-nishioka');
+  const DISPLAY_PLACES = PLACES;
+  const displayPlaceId = t => t.place;
   const DEFAULT_TITLE = '追加予定';
   const $ = id => document.getElementById(id);
   const clone = x => JSON.parse(JSON.stringify(x));
@@ -680,25 +490,29 @@ window.SCHEDULE_CONFIG = {
     for(const person of PERSONS){
       const subset=events.filter(t=>t.person===person).sort((a,b)=>a.start-b.start);
       for(let i=1;i<subset.length;i++)if(subset[i-1].start+subset[i-1].duration>subset[i].start)add(`${person}：${time(subset[i].start)}に予定が重複しています`);
-      if(events.filter(t=>t.kind==='abd'&&t.person===person).length!==1)add(`${person}：アブドゥルは30分×1枠です`);
-      if(events.filter(t=>t.id===`komori_${person}`).length!==1)add(`${person}：704（小森）の予定を確認してください`);
+      if(!subset.length)add(`${person}：予定がありません`);
     }
     for(const place of PLACES.map(p=>p.id)){
       const subset=events.filter(t=>t.place===place).sort((a,b)=>a.start-b.start);
       for(let i=1;i<subset.length;i++)if(subset[i-1].start+subset[i-1].duration>subset[i].start)add(`${PLACE_NAMES[place]}：${time(subset[i].start)}に予定が重複しています`);
     }
-    for(const stage of ['s_dark','s_704','n_dark1','n_dark2','k_704_1','k_704_2','komori']) {
+    const pairedStages=['s_704_1','s_704_2','n_dark1','n_dark2','k_704_1','k_704_2','komori','abd'];
+    for(const stage of pairedStages){
       const people=byStage(stage).map(x=>x.person);
-      if(people.length!==4||PERSONS.some(p=>people.filter(q=>q===p).length!==1))add(`${stageName(stage)}：A～D各1回が必要です`);
+      if(people.length!==2||new Set(people).size!==2||people.some(p=>!PERSONS.includes(p)))add(stageName(stage)+'：2名が必要です');
     }
-    for(const setup of ['s_dark_setup','n_setup','k_setup'])if(byStage(setup).length!==1)add('セットアップが不足しています');
-    const order=[['s_dark','s_dark_setup'],['s_dark_setup','s_704'],['s_dark_setup','n_dark1'],['n_dark1','n_setup'],['n_setup','n_dark2'],['k_704_1','k_setup'],['k_setup','k_704_2']];
+    for(const [a,b] of [['s_704_1','s_704_2'],['n_dark1','n_dark2'],['k_704_1','k_704_2']]){
+      const pair=id=>byStage(id).map(x=>x.person).sort().join(',');
+      if(pair(a)!==pair(b))add(stageName(a)+'：前半・後半は同じ2名にしてください');
+    }
+    for(const setup of ['n_setup','k_setup'])if(byStage(setup).length!==1)add('セットアップが不足しています');
+    const order=[['s_704_1','s_704_2'],['n_dark1','n_setup'],['n_setup','n_dark2'],['k_704_1','k_setup'],['k_setup','k_704_2']];
     for(const [a,b] of order){
       const left=byStage(a),right=byStage(b);
       if(!left.length||!right.length)continue;
       const last=Math.max(...left.map(x=>x.start+x.duration));
       const first=Math.min(...right.map(x=>x.start));
-      if(last>first)add(`${stageName(a)} → ${stageName(b)}：順序を確認してください`);
+      if(last>first)add(stageName(a)+' → '+stageName(b)+'：順序を確認してください');
     }
     const hall=events.filter(t=>t.kind==='hall').sort((a,b)=>a.start-b.start);
     const hallPeople=[...new Set(hall.map(t=>t.person))];
@@ -707,7 +521,7 @@ window.SCHEDULE_CONFIG = {
     return issues;
   }
   function stageName(id){
-    const labels={s_dark:'暗室（杉山）',s_dark_setup:'暗室のセットアップ',s_704:'704（杉山）',n_dark1:'暗室（西岡）前半',n_setup:'暗室（西岡）のセットアップ',n_dark2:'暗室（西岡）後半',k_704_1:'704（駒田）前半',k_setup:'704（駒田）のセットアップ',k_704_2:'704（駒田）後半',komori:'704（小森）'};
+    const labels={s_704_1:'704（杉山）前半',s_704_2:'704（杉山）後半',n_dark1:'暗室（西岡）前半',n_setup:'暗室（西岡）のセットアップ',n_dark2:'暗室（西岡）後半',k_704_1:'704（駒田）前半',k_setup:'704（駒田）のセットアップ',k_704_2:'704（駒田）後半',komori:'704（小森）',abd:'アブドゥル'};
     return labels[id]||id;
   }
   function setStatus(type,label){
