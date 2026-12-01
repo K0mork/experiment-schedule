@@ -155,7 +155,7 @@ window.INITIAL_SCHEDULE = {
       "id": "abd_C",
       "person": "C",
       "place": "abd",
-      "start": 0,
+      "start": 2,
       "duration": 2,
       "kind": "abd",
       "stage": "abd",
@@ -188,7 +188,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_704_1_D",
       "person": "D",
       "place": "s704",
-      "start": 0,
+      "start": 3,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -199,7 +199,7 @@ window.INITIAL_SCHEDULE = {
       "id": "komori_D",
       "person": "D",
       "place": "komori704",
-      "start": 1,
+      "start": 5,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -210,7 +210,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_704_1_E",
       "person": "E",
       "place": "s704",
-      "start": 1,
+      "start": 2,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -221,7 +221,7 @@ window.INITIAL_SCHEDULE = {
       "id": "abd_D",
       "person": "D",
       "place": "abd",
-      "start": 2,
+      "start": 0,
       "duration": 2,
       "kind": "abd",
       "stage": "abd",
@@ -232,7 +232,7 @@ window.INITIAL_SCHEDULE = {
       "id": "n_dark1_E",
       "person": "E",
       "place": "dark",
-      "start": 2,
+      "start": 0,
       "duration": 1,
       "kind": "session",
       "stage": "n_dark1",
@@ -265,7 +265,7 @@ window.INITIAL_SCHEDULE = {
       "id": "komori_A",
       "person": "A",
       "place": "komori704",
-      "start": 2,
+      "start": 3,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -276,7 +276,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_setup",
       "person": null,
       "place": "s704",
-      "start": 2,
+      "start": 4,
       "duration": 2,
       "kind": "setup",
       "stage": "s_setup",
@@ -287,7 +287,7 @@ window.INITIAL_SCHEDULE = {
       "id": "n_dark1_C",
       "person": "C",
       "place": "dark",
-      "start": 3,
+      "start": 1,
       "duration": 1,
       "kind": "session",
       "stage": "n_dark1",
@@ -298,7 +298,7 @@ window.INITIAL_SCHEDULE = {
       "id": "komori_E",
       "person": "E",
       "place": "komori704",
-      "start": 3,
+      "start": 1,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -342,7 +342,7 @@ window.INITIAL_SCHEDULE = {
       "id": "komori_C",
       "person": "C",
       "place": "komori704",
-      "start": 4,
+      "start": 0,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -353,7 +353,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_704_2_D",
       "person": "D",
       "place": "s704",
-      "start": 4,
+      "start": 6,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_2",
@@ -375,7 +375,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_704_2_E",
       "person": "E",
       "place": "s704",
-      "start": 5,
+      "start": 7,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_2",
@@ -393,7 +393,8 @@ window.INITIAL_SCHEDULE = {
       "title": "廊下（宮下）",
       "note": ""
     }
-  ]
+  ],
+  "updatedAt": "2026-12-01T01:52:43.779Z"
 };
 
 </script>
@@ -416,7 +417,8 @@ window.SCHEDULE_CONFIG = {
     hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
   });
   const LOCAL_KEY = 'experiment-board:local:v2';
-  const DRAFT_KEY = 'experiment-board:unsaved:v10';
+  const DRAFT_KEY = 'experiment-board:unsaved:v11';
+  const PUBLISHED_KEY = 'experiment-board:published:v11';
   const INITIAL = window.INITIAL_SCHEDULE?.tasks || [];
   const CONFIG = window.SCHEDULE_CONFIG || {};
   const CLOUD = true;
@@ -442,12 +444,28 @@ window.SCHEDULE_CONFIG = {
   const time = n => { const m = HOUR0 * 60 + Number(n) * 15; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
   const normalize = raw => raw.map(t => ({...t, start:Number(t.start), duration:Number(t.duration), note: String(t.note||'')}));
   const initialItems = normalize(INITIAL);
+  const initialPublishedAt = Date.parse(window.INITIAL_SCHEDULE?.updatedAt || '') || 0;
+  function hasExpectedSchedule(events){
+    if(!Array.isArray(events)||events.length!==initialItems.length)return false;
+    const ids=new Set(events.map(x=>x?.id));
+    return ids.size===initialItems.length && initialItems.every(x=>ids.has(x.id));
+  }
+  function isNewerPublication(data, acceptedAt){
+    const stamp=Date.parse(data?.updatedAt || '');
+    return Number.isFinite(stamp)&&stamp>acceptedAt&&hasExpectedSchedule(data.events);
+  }
+  let published={events:clone(initialItems),updatedAt:initialPublishedAt};
+  try{
+    const cached=JSON.parse(localStorage.getItem(PUBLISHED_KEY)||'null');
+    if(isNewerPublication(cached,published.updatedAt))published={events:normalize(cached.events),updatedAt:Date.parse(cached.updatedAt)};
+  }catch(_e){ /* embedded publication is the fallback */ }
   let unsavedDraft = null;
-  try { const data=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(Array.isArray(data?.events) && data.events.length) unsavedDraft=normalize(data.events); } catch(_e) { /* ignore */ }
+  try { const data=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(hasExpectedSchedule(data?.events)) unsavedDraft=normalize(data.events); } catch(_e) { /* ignore */ }
   let localCache = null;
   try { const stored = JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'); if (Array.isArray(stored)) localCache=normalize(stored); } catch (_e) { /* ignore corrupt local draft */ }
   const state = {
-    view:'people', filter:'ALL', items: unsavedDraft ? clone(unsavedDraft) : (CLOUD ? clone(initialItems) : (localCache || clone(initialItems))),
+    view:'people', filter:'ALL', items: unsavedDraft ? clone(unsavedDraft) : (CLOUD ? clone(published.events) : (localCache || clone(initialItems))),
+    publishedAt:published.updatedAt, publishedItems:clone(published.events), reloadSequence:0,
     history:[], future:[], client:null, editor:false, user:null, token:null, revision:0,
     cloudReady:false, dirty:Boolean(unsavedDraft), saving:false, remoteConflict:false, authError:'', drag:null,
     selectedId:null, newItem:false, saveTimer:null, counter:0
@@ -458,6 +476,11 @@ window.SCHEDULE_CONFIG = {
   function toast(msg) {
     const el=$('toast'); el.textContent=msg; el.classList.add('show');
     clearTimeout(toastTimer); toastTimer=setTimeout(() => el.classList.remove('show'), 2600);
+  }
+  function rememberPublication(events, stamp){
+    state.publishedAt=stamp;
+    state.publishedItems=clone(events);
+    try{localStorage.setItem(PUBLISHED_KEY,JSON.stringify({events:state.publishedItems,updatedAt:new Date(stamp).toISOString()}));}catch(_e){ /* keep in memory */ }
   }
   function persistLocal(){
     try{
@@ -641,6 +664,7 @@ window.SCHEDULE_CONFIG = {
     const issues=issueList();
     if(issues.length){toast('予定を確認してください');renderTop();return;}
     state.saving=true;
+    state.reloadSequence++;
     const snapshot=clone(state.items);
     const checksum=JSON.stringify(snapshot);
     renderTop();
@@ -652,7 +676,14 @@ window.SCHEDULE_CONFIG = {
       if(existing.status===401)throw Error('GitHubトークンが無効です．認証を変更してください．');
       if(!existing.ok)throw Error('GitHubの読み取りに失敗しました：'+existing.status);
       const metadata=await existing.json();
-      const content=JSON.stringify({version:1,events:snapshot,updatedAt:new Date().toISOString()},null,2)+'\n';
+      let remoteStamp=0;
+      if(metadata.encoding==='base64'&&typeof metadata.content==='string'){
+        const bytes=Uint8Array.from(atob(metadata.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
+        const remote=JSON.parse(new TextDecoder().decode(bytes));
+        remoteStamp=Date.parse(remote.updatedAt||'')||0;
+      }
+      const savedStamp=Math.max(Date.now(),state.publishedAt+1,remoteStamp+1);
+      const content=JSON.stringify({version:1,events:snapshot,updatedAt:new Date(savedStamp).toISOString()},null,2)+'\n';
       const bytes=new TextEncoder().encode(content);
       let binary='';
       for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
@@ -660,6 +691,7 @@ window.SCHEDULE_CONFIG = {
       const res=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
       if(res.status===403)throw Error('書き込み権限がありません．Contents: Read and write を設定してください．');
       if(!res.ok)throw Error('GitHubに保存できませんでした：'+res.status);
+      rememberPublication(snapshot,savedStamp);
       state.dirty=checksum!==JSON.stringify(state.items);
       state.authError='';
       if(!state.dirty)localStorage.removeItem(DRAFT_KEY);else persistLocal();
@@ -741,29 +773,41 @@ window.SCHEDULE_CONFIG = {
     state.drag=null;
   }
   async function reloadRemote(){
-    if(state.dirty)return false;
+    if(state.dirty||state.saving||state.editor)return false;
+    const sequence=++state.reloadSequence;
     try{
       const response=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});
       if(!response.ok)throw Error('データを取得できませんでした');
       const data=await response.json();
+      if(sequence!==state.reloadSequence||state.dirty||state.saving||state.editor)return false;
       if(!Array.isArray(data.events))throw Error('共有データが不正です');
+      // Pages can serve the previous deployment immediately after a successful GitHub save.
+      // Never replace the current publication with an older (or equal) revision.
+      if(!isNewerPublication(data,state.publishedAt))return true;
       const next=normalize(data.events);
+      rememberPublication(next,Date.parse(data.updatedAt));
       if(JSON.stringify(next)!==JSON.stringify(state.items)){
         state.items=next;state.history=[];state.future=[];render();
       }
       return true;
-    }catch(e){console.error(e);setStatus('error','取得エラー');return false;}
+    }catch(e){
+      if(sequence===state.reloadSequence&&!state.dirty&&!state.saving&&!state.editor){console.error(e);setStatus('error','取得エラー');}
+      return false;
+    }
   }
   async function setupCloud(){
     await reloadRemote();
     state.cloudReady=true;
     renderTop();
-    setInterval(()=>{if(!state.dirty && !state.saving)reloadRemote();},15000);
+    setInterval(()=>{if(!state.editor&&!state.dirty&&!state.saving)reloadRemote();},15000);
   }
   async function onLoginClick(){
     if(state.editor){
       if(state.dirty && !confirm('未保存の変更を破棄して編集を終了しますか？'))return;
+      if(state.saving)return;
+      state.reloadSequence++;
       state.editor=false;state.token=null;state.dirty=false;state.authError='';
+      state.items=clone(state.publishedItems);state.history=[];state.future=[];
       localStorage.removeItem(DRAFT_KEY);sessionStorage.removeItem(TOKEN_KEY);
       await reloadRemote();render();toast('閲覧モードに戻りました');return;
     }
@@ -787,6 +831,7 @@ window.SCHEDULE_CONFIG = {
         const repoInfo=await repoResponse.json();
         if(repoInfo.permissions?.push===false)throw Error('書き込み権限がありません．Contents: Read and write を設定してください．');
       }
+      state.reloadSequence++;
       state.token=token;state.user=user;state.editor=true;state.authError='';
       $('authEmail').value='';
       $('authDialog').close();
