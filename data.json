@@ -38,7 +38,7 @@
       "id": "s_704_1_D",
       "person": "D",
       "place": "s704",
-      "start": 3,
+      "start": 2,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -49,7 +49,7 @@
       "id": "komori_D",
       "person": "D",
       "place": "komori704",
-      "start": 5,
+      "start": 3,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -60,7 +60,7 @@
       "id": "s_704_1_E",
       "person": "E",
       "place": "s704",
-      "start": 2,
+      "start": 3,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -115,7 +115,7 @@
       "id": "komori_A",
       "person": "A",
       "place": "komori704",
-      "start": 3,
+      "start": 2,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -244,5 +244,5 @@
       "note": ""
     }
   ],
-  "updatedAt": "2026-12-04T03:23:35.519Z"
+  "updatedAt": "2026-12-04T03:29:45.955Z"
 }
