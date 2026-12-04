@@ -60,7 +60,7 @@
       "id": "s_704_1_E",
       "person": "E",
       "place": "s704",
-      "start": 3,
+      "start": 1,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -82,7 +82,7 @@
       "id": "n_dark1_E",
       "person": "E",
       "place": "dark",
-      "start": 0,
+      "start": 2,
       "duration": 1,
       "kind": "session",
       "stage": "n_dark1",
@@ -126,7 +126,7 @@
       "id": "s_setup",
       "person": null,
       "place": "s704",
-      "start": 4,
+      "start": 3,
       "duration": 2,
       "kind": "setup",
       "stage": "s_setup",
@@ -148,7 +148,7 @@
       "id": "komori_E",
       "person": "E",
       "place": "komori704",
-      "start": 1,
+      "start": 4,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -203,7 +203,7 @@
       "id": "s_704_2_E",
       "person": "E",
       "place": "s704",
-      "start": 7,
+      "start": 5,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_2",
@@ -222,5 +222,5 @@
       "note": ""
     }
   ],
-  "updatedAt": "2026-12-04T04:18:12.127Z"
+  "updatedAt": "2026-12-04T04:19:00.495Z"
 }
