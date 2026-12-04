@@ -156,17 +156,6 @@
       "note": ""
     },
     {
-      "id": "n_dark2_E",
-      "person": "E",
-      "place": "dark",
-      "start": 4,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark2",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
       "id": "hall_2",
       "person": "A",
       "place": "hall",
@@ -211,17 +200,6 @@
       "note": ""
     },
     {
-      "id": "n_dark2_C",
-      "person": "C",
-      "place": "dark",
-      "start": 5,
-      "duration": 1,
-      "kind": "session",
-      "stage": "n_dark2",
-      "title": "暗室（西岡）",
-      "note": ""
-    },
-    {
       "id": "s_704_2_E",
       "person": "E",
       "place": "s704",
@@ -242,18 +220,7 @@
       "stage": "hall",
       "title": "廊下（宮下）",
       "note": ""
-    },
-    {
-      "id": "n_setup",
-      "person": null,
-      "place": "dark",
-      "start": 2,
-      "duration": 2,
-      "kind": "setup",
-      "stage": "n_setup",
-      "title": "セットアップ",
-      "note": ""
     }
   ],
-  "updatedAt": "2026-12-04T04:15:50.442Z"
+  "updatedAt": "2026-12-04T04:18:12.127Z"
 }
