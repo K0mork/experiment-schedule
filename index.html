@@ -190,7 +190,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_704_1_D",
       "person": "D",
       "place": "s704",
-      "start": 3,
+      "start": 2,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -201,7 +201,7 @@ window.INITIAL_SCHEDULE = {
       "id": "komori_D",
       "person": "D",
       "place": "komori704",
-      "start": 5,
+      "start": 3,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -212,7 +212,7 @@ window.INITIAL_SCHEDULE = {
       "id": "s_704_1_E",
       "person": "E",
       "place": "s704",
-      "start": 2,
+      "start": 3,
       "duration": 1,
       "kind": "session",
       "stage": "s_704_1",
@@ -267,7 +267,7 @@ window.INITIAL_SCHEDULE = {
       "id": "komori_A",
       "person": "A",
       "place": "komori704",
-      "start": 3,
+      "start": 2,
       "duration": 1,
       "kind": "session",
       "stage": "komori",
@@ -394,9 +394,20 @@ window.INITIAL_SCHEDULE = {
       "stage": "hall",
       "title": "廊下（宮下）",
       "note": ""
+    },
+    {
+      "id": "n_setup",
+      "person": null,
+      "place": "dark",
+      "start": 2,
+      "duration": 2,
+      "kind": "setup",
+      "stage": "n_setup",
+      "title": "セットアップ",
+      "note": ""
     }
   ],
-  "updatedAt": "2026-12-04T03:23:35.519Z"
+  "updatedAt": "2026-12-04T04:15:50.442Z"
 };
 
 </script>
@@ -419,8 +430,8 @@ window.SCHEDULE_CONFIG = {
     hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
   });
   const LOCAL_KEY = 'experiment-board:local:v2';
-  const DRAFT_KEY = 'experiment-board:unsaved:v12';
-  const PUBLISHED_KEY = 'experiment-board:published:v12';
+  const DRAFT_KEY = 'experiment-board:unsaved:v13';
+  const PUBLISHED_KEY = 'experiment-board:published:v13';
   const INITIAL = window.INITIAL_SCHEDULE?.tasks || [];
   const CONFIG = window.SCHEDULE_CONFIG || {};
   const CLOUD = true;
@@ -534,8 +545,8 @@ window.SCHEDULE_CONFIG = {
       const pair=id=>byStage(id).map(x=>x.person).sort().join(',');
       if(pair(a)!==pair(b))add(stageName(a)+'：前半・後半は同じ2名にしてください');
     }
-    for(const setup of ['k_setup','s_setup'])if(byStage(setup).length!==1)add('セットアップが不足しています');
-    const order=[['s_704_1','s_setup'],['s_setup','s_704_2'],['n_dark1','n_dark2'],['k_704_1','k_setup'],['k_setup','k_704_2']];
+    for(const setup of ['k_setup','s_setup','n_setup'])if(byStage(setup).length!==1)add('セットアップが不足しています');
+    const order=[['s_704_1','s_setup'],['s_setup','s_704_2'],['n_dark1','n_setup'],['n_setup','n_dark2'],['k_704_1','k_setup'],['k_setup','k_704_2']];
     for(const [a,b] of order){
       const left=byStage(a),right=byStage(b);
       if(!left.length||!right.length)continue;
@@ -552,7 +563,7 @@ window.SCHEDULE_CONFIG = {
     return issues;
   }
   function stageName(id){
-    const labels={s_704_1:'704（杉山）前半',s_setup:'704（杉山）のセットアップ',s_704_2:'704（杉山）後半',n_dark1:'暗室（西岡）前半',n_dark2:'暗室（西岡）後半',k_704_1:'704（駒田）前半',k_setup:'704（駒田）のセットアップ',k_704_2:'704（駒田）後半',komori:'704（小森）',abd:'アブドゥル'};
+    const labels={s_704_1:'704（杉山）前半',s_setup:'704（杉山）のセットアップ',s_704_2:'704（杉山）後半',n_dark1:'暗室（西岡）前半',n_setup:'暗室（西岡）のセットアップ',n_dark2:'暗室（西岡）後半',k_704_1:'704（駒田）前半',k_setup:'704（駒田）のセットアップ',k_704_2:'704（駒田）後半',komori:'704（小森）',abd:'アブドゥル'};
     return labels[id]||id;
   }
   function setStatus(type,label){

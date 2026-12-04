@@ -242,7 +242,18 @@
       "stage": "hall",
       "title": "廊下（宮下）",
       "note": ""
+    },
+    {
+      "id": "n_setup",
+      "person": null,
+      "place": "dark",
+      "start": 2,
+      "duration": 2,
+      "kind": "setup",
+      "stage": "n_setup",
+      "title": "セットアップ",
+      "note": ""
     }
   ],
-  "updatedAt": "2026-12-04T03:29:45.955Z"
+  "updatedAt": "2026-12-04T04:15:50.442Z"
 }
