@@ -24,8 +24,8 @@
       "note": ""
     },
     {
-      "id": "k_704_1_B",
-      "person": "B",
+      "id": "k_704_1_F",
+      "person": "F",
       "place": "k704",
       "start": 0,
       "duration": 2,
@@ -178,8 +178,8 @@
       "note": ""
     },
     {
-      "id": "k_704_2_B",
-      "person": "B",
+      "id": "k_704_2_F",
+      "person": "F",
       "place": "k704",
       "start": 4,
       "duration": 2,
@@ -244,5 +244,5 @@
       "note": ""
     }
   ],
-  "updatedAt": "2026-12-01T01:52:43.779Z"
+  "updatedAt": "2026-12-04T03:23:35.519Z"
 }

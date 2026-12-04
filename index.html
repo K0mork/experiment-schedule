@@ -15,6 +15,7 @@
   --c:#a57026;--c-bg:#fff4e0;--c-bd:#efdcba;
   --d:#bf4e70;--d-bg:#fff0f4;--d-bd:#f0c8d4;
   --e:#397fae;--e-bg:#eaf5fd;--e-bd:#c4deef;
+  --f:#4d8535;--f-bg:#edf7e8;--f-bd:#c9e0bd;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -38,7 +39,7 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
 .segmented button{background:transparent;border:0;border-radius:7px;padding:9px 17px;font-size:12px;font-weight:800;color:#78869a;min-width:86px}
 .segmented button[aria-selected=true]{background:#fff;color:#253a59;box-shadow:0 2px 5px #1f37521c}
 .filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.filter{font-size:12px;font-weight:800;border:1px solid transparent;background:#f5f7fb;border-radius:8px;padding:9px 11px;color:#7d899b;min-width:35px}.filter.active{background:#e8eef7;color:#334b6b;border-color:#cbd6e7}
-.filter.person-a{color:var(--a)}.filter.person-b{color:var(--b)}.filter.person-c{color:var(--c)}.filter.person-d{color:var(--d)}.filter.person-e{color:var(--e)}
+.filter.person-a{color:var(--a)}.filter.person-b{color:var(--b)}.filter.person-c{color:var(--c)}.filter.person-d{color:var(--d)}.filter.person-e{color:var(--e)}.filter.person-f{color:var(--f)}
 .icon-btn{border:1px solid #dce4ed;background:#fff;color:#536b8b;border-radius:9px;height:38px;min-width:38px;font-size:23px;line-height:1}
 .icon-btn:not(:disabled):hover{background:#f2f6fb}
 .info-bar{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 17px;border-left:1px solid var(--hair);border-right:1px solid var(--hair);font-size:11px;color:#8895a7;font-weight:650;min-height:47px}
@@ -52,13 +53,13 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
 .lane{position:relative;flex:1;min-width:0;border-left:1px solid var(--hair)}
 .places .lane{min-width:170px}.lane-head{height:var(--head);position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #dbe4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 7px}
 .lane-head strong{font-size:13px;white-space:nowrap;font-weight:800;letter-spacing:-.025em}.lane-head small{font-size:10px;color:#9ca9b9;font-weight:650}
-.lane-head.person-a strong{color:var(--a)}.lane-head.person-b strong{color:var(--b)}.lane-head.person-c strong{color:var(--c)}.lane-head.person-d strong{color:var(--d)}.lane-head.person-e strong{color:var(--e)}
+.lane-head.person-a strong{color:var(--a)}.lane-head.person-b strong{color:var(--b)}.lane-head.person-c strong{color:var(--c)}.lane-head.person-d strong{color:var(--d)}.lane-head.person-e strong{color:var(--e)}.lane-head.person-f strong{color:var(--f)}
 .lane-body{position:relative;min-width:0;min-height:0;background-image:linear-gradient(to bottom,transparent calc(var(--row) - 1px),#e8edf3 calc(var(--row) - 1px)),linear-gradient(to bottom,transparent calc(4 * var(--row) - 1px),#cbd6e4 calc(4 * var(--row) - 1px));background-size:100% var(--row),100% calc(4 * var(--row));background-repeat:repeat-y}
 .lane-body.drag-over{background-color:#eaf1fd}
 .event{position:absolute;left:5px;right:5px;border-radius:7px;padding:0 8px;background:var(--evt-bg);border:1px solid var(--evt-bd);border-left:3px solid var(--evt);color:var(--evt);display:flex;align-items:center;gap:6px;overflow:hidden;font-size:11px;font-weight:770;white-space:nowrap;z-index:2;text-align:left;cursor:grab;transition:box-shadow .12s ease,filter .12s ease}
 .event:hover,.event:focus-visible{z-index:8;box-shadow:0 3px 12px #20324d2c;outline:0}
 .event[draggable=true]:active{cursor:grabbing}.event.dimmed{opacity:.2;filter:grayscale(.55)}.event.muted{cursor:default}
-.event.a{--evt:var(--a);--evt-bg:var(--a-bg);--evt-bd:var(--a-bd)}.event.b{--evt:var(--b);--evt-bg:var(--b-bg);--evt-bd:var(--b-bd)}.event.c{--evt:var(--c);--evt-bg:var(--c-bg);--evt-bd:var(--c-bd)}.event.d{--evt:var(--d);--evt-bg:var(--d-bg);--evt-bd:var(--d-bd)}.event.e{--evt:var(--e);--evt-bg:var(--e-bg);--evt-bd:var(--e-bd)}
+.event.a{--evt:var(--a);--evt-bg:var(--a-bg);--evt-bd:var(--a-bd)}.event.b{--evt:var(--b);--evt-bg:var(--b-bg);--evt-bd:var(--b-bd)}.event.c{--evt:var(--c);--evt-bg:var(--c-bg);--evt-bd:var(--c-bd)}.event.d{--evt:var(--d);--evt-bg:var(--d-bg);--evt-bd:var(--d-bd)}.event.e{--evt:var(--e);--evt-bg:var(--e-bg);--evt-bd:var(--e-bd)}.event.f{--evt:var(--f);--evt-bg:var(--f-bg);--evt-bd:var(--f-bd)}
 .event.setup{--evt:#74869e;--evt-bg:#eaf0f7;--evt-bd:#ccdae9;background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#a6b5c51a 6px,#a6b5c51a 13px)}
 .event.break{--evt:#8b96a5;--evt-bg:#f2f4f7;--evt-bd:#dce3eb;border-style:dashed;border-left-style:solid}
 .event.custom{--evt:#5e799c;--evt-bg:#edf3fb;--evt-bd:#cfdcef}
@@ -110,6 +111,7 @@ button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{
           <button type="button" class="filter person-c" data-filter="C">C</button>
           <button type="button" class="filter person-d" data-filter="D">D</button>
           <button type="button" class="filter person-e" data-filter="E">E</button>
+          <button type="button" class="filter person-f" data-filter="F">F</button>
         </div>
       </div>
     </section>
@@ -174,8 +176,8 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "k_704_1_B",
-      "person": "B",
+      "id": "k_704_1_F",
+      "person": "F",
       "place": "k704",
       "start": 0,
       "duration": 2,
@@ -328,8 +330,8 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     },
     {
-      "id": "k_704_2_B",
-      "person": "B",
+      "id": "k_704_2_F",
+      "person": "F",
       "place": "k704",
       "start": 4,
       "duration": 2,
@@ -394,7 +396,7 @@ window.INITIAL_SCHEDULE = {
       "note": ""
     }
   ],
-  "updatedAt": "2026-12-01T01:52:43.779Z"
+  "updatedAt": "2026-12-04T03:23:35.519Z"
 };
 
 </script>
@@ -417,8 +419,8 @@ window.SCHEDULE_CONFIG = {
     hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
   });
   const LOCAL_KEY = 'experiment-board:local:v2';
-  const DRAFT_KEY = 'experiment-board:unsaved:v11';
-  const PUBLISHED_KEY = 'experiment-board:published:v11';
+  const DRAFT_KEY = 'experiment-board:unsaved:v12';
+  const PUBLISHED_KEY = 'experiment-board:published:v12';
   const INITIAL = window.INITIAL_SCHEDULE?.tasks || [];
   const CONFIG = window.SCHEDULE_CONFIG || {};
   const CLOUD = true;
@@ -426,7 +428,7 @@ window.SCHEDULE_CONFIG = {
   const GH_PATH = 'data.json';
   const TOKEN_KEY = 'experiment-board:github-token';
   const DATA_URL = './data.json';
-  const PERSONS = ['A', 'B', 'C', 'D', 'E'];
+  const PERSONS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const PLACES = [
     {id:'dark', name:'暗室（西岡）'},
     {id:'k704', name:'704（駒田）'},
